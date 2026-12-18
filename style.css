@@ -50,6 +50,7 @@ img, video {
 
 section {
     padding: clamp(5rem, 11vw, 10rem) var(--gutter);
+    overflow: hidden;
     overflow: clip;
 }
 
@@ -280,7 +281,7 @@ h2 + p {
     color: var(--lipstick);
     font: inherit;
     cursor: pointer;
-    perspective: 1600px;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .inside {
@@ -307,11 +308,12 @@ h2 + p {
     padding: 1.25rem 0 0.5rem;
 }
 
+/* Yüzler preserve-3d yerine 90 derecede değişiyor: Safari'de kapak ters görünüyordu */
 .cover {
     position: absolute;
     inset: 0;
+    transform: perspective(1600px);
     transform-origin: left;
-    transform-style: preserve-3d;
     transition: transform 900ms var(--ease);
 }
 
@@ -321,7 +323,7 @@ h2 + p {
     display: grid;
     place-items: center;
     border-radius: 8px;
-    backface-visibility: hidden;
+    transition: visibility 0s 105ms;
 }
 
 .front {
@@ -334,12 +336,13 @@ h2 + p {
 .back {
     padding: 2rem;
     background: var(--pink-light);
-    transform: rotateY(180deg);
+    transform: scaleX(-1);
+    visibility: hidden;
 }
 
 @media (hover: hover) {
     .card:hover .cover {
-        transform: rotateY(-14deg);
+        transform: perspective(1600px) rotateY(-14deg);
     }
 
     .card:hover .inside {
@@ -352,7 +355,17 @@ h2 + p {
 }
 
 .card[aria-expanded="true"] .cover {
-    transform: rotateY(-165deg);
+    transform: perspective(1600px) rotateY(-165deg);
+}
+
+.card[aria-expanded="true"] .front {
+    visibility: hidden;
+    transition-delay: 133ms;
+}
+
+.card[aria-expanded="true"] .back {
+    visibility: visible;
+    transition-delay: 133ms;
 }
 
 /* Kapanış */
@@ -388,16 +401,28 @@ h2 + p {
     }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 40rem) {
     .hero, .memories, .song {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .hero {
         align-content: center;
+        gap: 0.5rem;
+        padding-block: 2.5rem 1.5rem;
+    }
+
+    .bears {
+        width: 72%;
+        justify-self: center;
+    }
+
+    .card {
+        justify-self: center;
     }
 
     h1 {
+        margin-bottom: 2rem;
         font-size: calc(0.5rem + 11vw);
     }
 
@@ -428,12 +453,28 @@ h2 + p {
 
     .polaroid {
         width: 78%;
-        margin: -1rem auto 3.5rem;
+        margin: 1.5rem auto 3.5rem;
+    }
+}
+
+/* Yatay tutulan telefon */
+@media (max-height: 30rem) and (orientation: landscape) {
+    .hero {
+        padding-block: 1.5rem;
+    }
+
+    h1 {
+        margin-bottom: 1rem;
+        font-size: 3.5rem;
+    }
+
+    .card {
+        width: 14rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cover, .inside {
+    .cover, .inside, .front, .back {
         transition: none;
     }
 }
