@@ -1,310 +1,412 @@
+:root {
+    --pink: #f8cfd8;
+    --pink-light: #fdebef;
+    --lipstick: #b5122f;
+    --ink: #34070f;
+    --gutter: clamp(1.25rem, 6vw, 6rem);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Comfortaa';font-size: 22px;
-    background-color: #E0BBE4;
-    padding: 0;
+    margin: 0;
+    background: var(--pink);
+    color: var(--ink);
+    font: 400 1.25rem/1.5 Figtree, system-ui, sans-serif;
+}
+
+h1, h2, p, figure {
     margin: 0;
 }
 
+h1, h2, .clock span, .front, .inside {
+    font-family: Corben, Georgia, serif;
+    font-weight: 700;
+}
+
+h1, h2 {
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(1.875rem, 1.25rem + 2vw, 3.25rem);
+}
+
+p {
+    max-width: 34ch;
+    text-wrap: pretty;
+}
+
+img, video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+section {
+    padding: clamp(5rem, 11vw, 10rem) var(--gutter);
+    overflow: clip;
+}
+
+:focus-visible {
+    outline: 3px solid var(--lipstick);
+    outline-offset: 4px;
+}
+
+/* Tek çizgi kalp */
+.line {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Giriş */
 .hero {
-    padding: 8% 16%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 32px;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: 2rem;
+    min-height: 100svh;
+    padding-block: 4rem;
 }
 
-.hero .in-container:nth-child(1) {
-    order: 2;
+h1 {
+    color: var(--lipstick);
+    font-size: clamp(2.75rem, 1rem + 6.9vw, 8rem);
+    line-height: 1.05;
+    margin-bottom: 3rem;
 }
 
-.hero .in-container:nth-child(2) {
-    order: 1;
+.hey {
+    font-size: 1.75rem;
+    font-weight: 500;
 }
 
-.hero .in-container:nth-child(3) {
-    order: 3;
+.hero-text p + p {
+    margin-top: 0.75rem;
 }
 
-.hero .in-container:nth-child(4) {
-    order: 4;
+/* GIF'in beyaz zemini pembeye karışsın */
+.bears {
+    width: 100%;
+    filter: brightness(1.06);
+    mix-blend-mode: multiply;
 }
 
-.in-container {
+/* Sayaç */
+.counter {
+    background: var(--lipstick);
+    color: var(--pink-light);
+}
+
+.clock {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-content: space-between;
+    column-gap: clamp(2rem, 8vw, 8rem);
+    row-gap: 1.5rem;
+    margin-block: 4rem;
+}
+
+.clock p {
+    max-width: none;
+}
+
+.clock span {
     display: block;
+    min-width: 2.2ch;
+    color: var(--pink);
+    font-size: clamp(3rem, 1.5rem + 3vw, 4.5rem);
+    line-height: 1;
 }
 
-.hero-gif {
-    display: flex;
-    justify-content: center;
-    margin: 48px 0 24px 0;
+.days {
+    grid-row: 1 / span 3;
 }
 
-.hero-gif img {
-    width: 540px;
-    max-width: 95%;
-    border-radius: 16px;
+.clock .days span {
+    font-size: clamp(8rem, 22vw, 24rem);
+    line-height: 0.85;
+    margin-bottom: 1rem;
 }
 
-.in-container .hey{
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    border-right: 5px solid;
-    width: 0%;
-    white-space: nowrap;
-    overflow: hidden;
-    animation:
-            typing 2s steps(13),
-            cursor .4s step-end infinite alternate;
-    animation-fill-mode: forwards ;
+/* Fotoğraf ve video */
+.memories {
+    display: grid;
+    grid-template-columns: 4fr 7fr;
+    align-items: end;
+    gap: 0 clamp(2rem, 8vw, 8rem);
 }
 
-@keyframes cursor {
-    50% { border-color: transparent;}
+.memories > .line {
+    grid-column: 1 / -1;
+    width: 104vw;
+    margin-inline: calc(var(--gutter) * -1 - 2vw);
+    color: var(--lipstick);
 }
 
-@keyframes typing {
-    from { width: 0;}
-    to {width: 100%; border-color: transparent;}
-}
-
-.in-container .hap{
-    font-weight: 900;
-    letter-spacing: 1px;
-    border-right: 5px solid;
-    width: 0%;
-    white-space: nowrap;
-    overflow: hidden;
-    
-    animation:
-            typing 2s steps(14),
-            cursor .4s step-end infinite alternate;
-    animation-delay: 2s;
-    animation-fill-mode: forwards ;
-    color: #ffffff;
-    font-size: 110px;
-    letter-spacing: 3px;
-    margin-block-start: 20px;
-    margin-block-end: 32px;
-}
-
-.in-container .i{
-    font-weight: 900;
-    border-right: 5px solid;
-    width: 0%;
-    white-space: nowrap;
-    overflow: hidden;
-    animation:
-            typing 6s steps(63),
-            cursor .4s step-end infinite alternate;
-    animation-delay: 4s;
-    animation-fill-mode: forwards ;
-    font-size: 25px;
-}
-
-.in-container .so{
-    font-weight: 900;
-    border-right: 5px solid;
-    width: 0%;
-    white-space: nowrap;
-    overflow: hidden;
-    animation:
-            typing 3s steps(30),
-            cursor .4s step-end infinite alternate;
-    animation-delay: 10s;
-    animation-fill-mode: forwards ;
-    font-size: 25px;
-}
-
-
-.trans-p-c {
-    height: 200px;
-    background-image: linear-gradient(to bottom, rgba(224, 187, 228), rgba(254, 200, 216));
-    width: 100%;
-}
-
-.trans-l-p {
-    height: 200px;
-    background-image: linear-gradient(to bottom,rgba(255, 223, 211), rgba(224, 187, 228));
-    width: 100%;
-}
-
-.trans-p-la {
-    height: 200px;
-    background-image: linear-gradient(to bottom, rgba(224, 187, 228), rgba(254, 200, 216));
-    width: 100%;
-}
-
-.trans-c-l {
-    height: 120px;
-    background-image: linear-gradient(to bottom, rgba(254, 200, 216), rgba(255, 223, 211));
-    width: 100%;
-}
-
-.container-cotton {
-    background-color: #FEC8D8;
-    padding: 16% 16%;
-}
-
-.container-cotton p{
-    font-size: 25px;
-}
-
-.container-cotton font{
-    font-size: 120px;
-    margin-right: 10px;
-    font-weight: 900;
-    color: white;
-}
-
-.clock-holder {
-    margin: 60px 0;
-}
-
-.container-lum {
-    background-color: #FFDFD3;
-    padding: 16% 8%;
+/* Fotoğraftaki masayı kırpıp yalnızca polaroidi bırakır */
+.polaroid {
     position: relative;
+    aspect-ratio: 580 / 906;
+    margin-top: -6vw;
+    rotate: -4deg;
+    filter: drop-shadow(0 1px 1px rgb(52 7 15 / 0.25)) drop-shadow(0 12px 20px rgb(52 7 15 / 0.2));
 }
 
-.container-lum.quote {
-    display: none;
-}
-
-.container-lum.media {
-    padding: 10% 12%;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(160px, 28vw, 440px);
-    min-height: clamp(320px, 60vh, 520px);
-}
-
-.media-item {
-    flex: 0 1 clamp(260px, 32vw, 360px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.media-item.photo img {
-    width: 100%;
-    height: auto;
-    border-radius: 18px;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.18);
-}
-
-.media-item.video video {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 18px;
-    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-}
-
-.media-item .media-caption {
-    margin-top: 16px;
-    font-size: 20px;
-    text-align: center;
-    color: #4a3f47;
-    max-width: 22ch;
-}
-
-.love {
-    width: clamp(140px, 18vw, 220px);
-    height: auto;
+.polaroid img {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) rotate(-12deg);
-    pointer-events: none;
-    opacity: 0.7;
+    left: -14.5%;
+    top: -29.5%;
+    width: 126.9%;
+    max-width: none;
+    filter: brightness(1.08);
+    clip-path: polygon(12.1% 20.6%, 88.5% 20.4%, 89.2% 20.9%, 90% 87.8%, 87% 88.7%, 14.6% 89%, 11.8% 88%, 11.5% 21.1%);
 }
 
-.container-lum p {
-    font-size: 30px;
+video {
+    width: 100%;
+    border-radius: 12px;
+    background: var(--ink);
 }
 
-.container {
-    padding: 16% 16%;
+figcaption {
+    margin-top: 1rem;
 }
 
-.container p{
-    font-size: 25px;
+/* Şarkı */
+.song {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    background: var(--ink);
+    color: var(--pink-light);
+}
+
+.song h2 {
+    color: var(--pink);
+}
+
+h2 + p {
+    margin-top: 1.5rem;
+}
+
+/* Sürpriz kartı */
+.gift {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: center;
+    gap: 3rem;
+}
+
+/* Kapak sola açılıyor, başlık onun altında kalmasın */
+.gift > div {
+    max-width: 26rem;
+}
+
+.gift h2 {
+    color: var(--lipstick);
 }
 
 .card {
-    min-height: 350px;
-    width: 250px;
-    background-color: #957DAD;
-    color: white;
-    padding: 40px;
+    position: relative;
+    justify-self: center;
+    width: min(100%, 24rem);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--lipstick);
+    font: inherit;
     cursor: pointer;
-    opacity: 1;
-    transition: opacity 0.5s;
-    margin: 0 20px;
+    perspective: 1600px;
 }
 
-.card.fade-out {
-    opacity: 0;
-}
-
-.card-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 60px;
-}
-
-.card h2{
-    width: fit-content;
-    font-size: 50px;
-    display: none;
-}
-
-.card p{
-    display: none;
-}
-
-.card-image {
-    display: none;
-    width: 100%;
-    height: auto;
-    margin-top: 24px;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-
-.card font {
-    margin-top: 120px;
+.inside {
     display: block;
-    font-size: 80px;
+    padding: 1rem;
+    border-radius: 8px;
+    background: var(--pink-light);
+    font-size: 1.5rem;
+    line-height: 1.25;
     text-align: center;
+    visibility: hidden;
+    transition: visibility 900ms;
 }
 
-.card.show font{
-    display: none;
+.inside img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
 }
 
-.card.show h2{
+.inside > span {
     display: block;
+    padding: 1.25rem 0 0.5rem;
 }
 
-.card.show .card-image{
-    display: block;
+.cover {
+    position: absolute;
+    inset: 0;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transition: transform 900ms var(--ease);
 }
 
-.container-lavender {
-    background-color: #FEC8D8;
-    padding: 16%;
+.front, .back {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    backface-visibility: hidden;
 }
 
-.birthday-wishes {
-    text-align: justify;
+.front {
+    background: var(--lipstick);
+    color: var(--pink);
+    font-size: 12rem;
+    line-height: 1;
 }
 
-.cake {
-    width: 70%;
-    height: 400px;
-    margin-left: 15%;
+.back {
+    padding: 2rem;
+    background: var(--pink-light);
+    transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+    .card:hover .cover {
+        transform: rotateY(-14deg);
+    }
+
+    .card:hover .inside {
+        visibility: visible;
+    }
+}
+
+.card[aria-expanded="true"] .inside {
+    visibility: visible;
+}
+
+.card[aria-expanded="true"] .cover {
+    transform: rotateY(-165deg);
+}
+
+/* Kapanış */
+.ending {
+    padding-bottom: 4rem;
+    background: var(--lipstick);
+    color: var(--pink-light);
+}
+
+.ending h2 {
+    color: var(--pink);
+    font-size: clamp(2.5rem, 1rem + 6vw, 7rem);
+}
+
+.ending p {
+    margin-top: 2rem;
+}
+
+.ending .line {
+    width: 104vw;
+    margin: 4rem calc(var(--gutter) * -1 - 2vw) 0;
+    color: var(--pink);
+}
+
+@media (max-width: 80rem) {
+    .gift {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+        justify-self: end;
+        width: min(85%, 24rem);
+    }
+}
+
+@media (max-width: 48rem) {
+    .hero, .memories, .song {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero {
+        align-content: center;
+    }
+
+    h1 {
+        font-size: calc(0.5rem + 11vw);
+    }
+
+    .clock {
+        grid-template-columns: repeat(3, max-content);
+        column-gap: clamp(1rem, 6vw, 2rem);
+    }
+
+    .days {
+        grid-area: 1 / 1 / auto / -1;
+    }
+
+    .clock .days span {
+        font-size: 34vw;
+    }
+
+    .line {
+        stroke-width: 4;
+    }
+
+    .polaroid {
+        width: 78%;
+        margin: -1rem auto 3.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cover, .inside {
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-text > * {
+        animation: rise 500ms var(--ease) backwards;
+        animation-delay: calc(60ms * (sibling-index() - 1));
+    }
+
+    /* Çizgi kaydırdıkça çizilir; desteklemeyen tarayıcıda hazır görünür */
+    @supports (animation-timeline: view()) {
+        main > section > .line {
+            view-timeline: --line;
+            stroke-dasharray: 1;
+            animation: draw linear both;
+            animation-timeline: --line;
+            animation-range: entry 20% cover 55%;
+        }
+
+        .ending > .line {
+            animation-range: entry 0% entry 100%;
+        }
+    }
+}
+
+@keyframes rise {
+    from { opacity: 0; translate: 0 12px; }
+}
+
+@keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
 }

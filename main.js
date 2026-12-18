@@ -1,36 +1,22 @@
+const start = new Date("2025-08-18T12:30:00");
+const [gun, saat, dakika, saniye] = ["gun", "saat", "dakika", "saniye"].map(id => document.getElementById(id));
+const pad = n => String(n).padStart(2, "0");
+
 function updateCounter() {
-    const target = new Date("August 18 2025 12:30:00");
-    const now = new Date();
+    const seconds = Math.floor((Date.now() - start) / 1000);
 
-    let seconds = Math.abs(target - now) / 1000;
-
-    const days = Math.floor(seconds / (24 * 3600));
-    seconds %= 24 * 3600;
-
-    const hours = Math.floor(seconds / 3600);
-    seconds %= 3600;
-
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = Math.floor(seconds % 60);
-
-    document.getElementById('gun').textContent = String(days).padStart(2, "0");
-    document.getElementById('saat').textContent = String(hours).padStart(2, "0");
-    document.getElementById('dakika').textContent = String(minutes).padStart(2, "0");
-    document.getElementById('saniye').textContent = String(remainingSeconds).padStart(2, "0");
+    gun.textContent = Math.floor(seconds / 86400);
+    saat.textContent = pad(Math.floor(seconds / 3600) % 24);
+    dakika.textContent = pad(Math.floor(seconds / 60) % 60);
+    saniye.textContent = pad(seconds % 60);
 }
 
 updateCounter();
 setInterval(updateCounter, 1000);
 
-function cardSelected(selectedCard) {
-    const cards = document.querySelectorAll('.card');
-    cards.forEach(card => {
-        if (card === selectedCard) {
-            card.classList.remove('fade-out');
-            card.classList.add('show');
-        } else {
-            card.classList.add('fade-out');
-            card.classList.remove('show');
-        }
-    });
-}
+const card = document.querySelector(".card");
+card.addEventListener("click", () => {
+    const open = card.getAttribute("aria-expanded") !== "true";
+    card.setAttribute("aria-expanded", open);
+    card.setAttribute("aria-label", open ? "Kedi mevsimi gelmişşş!" : "Sürpriz kartı");
+});

@@ -1,129 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href='https://fonts.googleapis.com/css?family=Comfortaa' rel='stylesheet'>
-    <link rel="stylesheet" href="./style.css">
+    <meta name="theme-color" content="#f8cfd8">
     <title>Sürprizzz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Corben:wght@700&family=Figtree:wght@400;500&display=swap">
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <section id="one">
-        <div class="hero">
-            <div class="in-container">
-                <p class="hey">
-                    Selam Güzellik
-                </p>
-            </div>
-            <div class="in-container">
-                <p class="hap">
-                    Nice Aylaraaa!
-                </p>
-            </div>
-            <div class="in-container">
-                <p class="i">
-                    Seninle olmak hayatımdaki en güzel şeylerden biri.
-                </p>
-            </div>
-            <div class="in-container">
-                <p class="so">
-                    İlk tanıştığımız andan beri kalbim sadece sana ait.
-                </p>
-            </div>
-        </div>
-    </section>
-    <div class="hero-gif">
-        <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWlwanpja3BqMWV0M2F0YmcxbW1sMm10bHc2amdvbDVoNTh0YjVzbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif" alt="Hearts animation"/>
-    </div>
-    <div class="trans-p-c">
+    <!-- Tek çizgi kalp: sayfada üç yerde kullanılıyor -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="kalp-cizgi" viewBox="-3 -3 521 124" overflow="visible">
+            <path pathLength="1" d="M0 114C30 92 60 75 100 75C150 75 190 102 232 102C280 102 317 60 317 32C317 14 304 2 290 2C272 2 260 18 252 30C246 20 234 9 222 9C205 9 196 25 196 45C196 80 240 98 315 103C370 106 375 70 428 70C470 70 500 90 515 107"/>
+        </symbol>
+    </svg>
 
-    </div>
-    <section class="two">
-        <div class="container-cotton timer-area">
-            <p>
-                Tam olarak şu an, seninle tanıştığımız günden beri geçen zamanı sayıyorum.
-            </p>
-            <div class="clock-holder">
-                <font id="gun">00</font>
-                <font>:</font>
-                <font id="saat">00</font>
-                <font>:</font>
-                <font id="dakika">00</font>
-                <font>:</font>
-                <font id="saniye">00</font>
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Nice Aylaraaa!</h1>
+                <p class="hey">Selam Güzellik</p>
+                <p>Seninle olmak hayatımdaki en güzel şeylerden biri.</p>
+                <p>İlk tanıştığımız andan beri kalbim sadece sana ait.</p>
             </div>
-            <p>
-                Ömrümün sonuna kadar bu sayacın artmasını izlemek istiyorum.
-            </p>
-        </div>
-    </section>
-    <div class="trans-c-l">
+            <img class="bears" width="480" height="392" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWlwanpja3BqMWV0M2F0YmcxbW1sMm10bHc2amdvbDVoNTh0YjVzbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif" alt="Birbirine sarılan iki ayıcık, etraflarında kalpler">
+        </section>
 
-    </div>
-    <section id="three">
-        <div class="container-lum media">
-            <div class="media-item photo">
-                <img src="./img&videos/polaroid.png" alt="" class="bori"/>
+        <section class="counter">
+            <p>Tam olarak şu an, seninle tanıştığımız günden beri geçen zamanı sayıyorum.</p>
+            <div class="clock" role="timer">
+                <p class="days"><span id="gun">0</span> gün</p>
+                <p><span id="saat">00</span> saat</p>
+                <p><span id="dakika">00</span> dakika</p>
+                <p><span id="saniye">00</span> saniye</p>
             </div>
-            <img src="./img&videos/vecteezy_black-heart-line-png-file_20945974_746.png" alt="" class="love"/>
-            <div class="media-item video">
-                <video controls="controls">
-                    <source src="./img&videos/videooo.mp4" type="video/mp4" />
-                </video>
-                <p class="media-caption">
-                    En sevdiğim ruj videosu.
-                </p>
-            </div>
-        </div>
-        
-    </section>
-    <div class="trans-l-p">
+            <p>Ömrümün sonuna kadar bu sayacın artmasını izlemek istiyorum.</p>
+        </section>
 
-    </div>
-    <section id="four">
-        <div class="container">
-            <p>
-                Seni düşünürken hep bu şarkıyı dinliyorum.<br/><br/>
-                Sen de benimle dinle....
-            </p>
+        <section class="memories">
+            <svg class="line" viewBox="-3 -3 521 124" aria-hidden="true"><use href="#kalp-cizgi"/></svg>
+            <div class="polaroid">
+                <img src="./img&videos/polaroid.png" width="736" height="1315" loading="lazy" alt="İkimizin polaroid fotoğrafı">
+            </div>
+            <figure>
+                <video controls playsinline preload="none" loading="lazy" width="848" height="478" poster="./img&videos/ruj-kapak.jpg" src="./img&videos/videooo.mp4"></video>
+                <figcaption>En sevdiğim ruj videosu.</figcaption>
+            </figure>
+        </section>
+
+        <section class="song">
             <div>
-                <video width="400px" height="250px" controls="controls">
-                <source src="./img&videos/Yalın - Aşk Diye.mp4" type="video/mp4" />
+                <h2>Seni düşünürken hep bu şarkıyı dinliyorum.</h2>
+                <p>Sen de benimle dinle...</p>
             </div>
-           
-        </div>
-        <div class="container">
-            <p>
-                Sana küçük bir sürprizim daha var...
-                Aşağıdaki karta tıkla ve ne olduğunu gör!
-            </p>
-            <div class="card-container">
-                <div class="card" onclick="cardSelected(this)">
-                    
-                    <img src="./img&videos/kedyler.png" alt="Kedyler" class="card-image">
-                    <h2>
-                        Kedi mevsimi gelmişşş!
-                    </h2>
-                    <font>
-                        ?
-                    </font>
-                </div>
+            <video controls playsinline preload="none" loading="lazy" width="1280" height="714" poster="./img&videos/sarki-kapak.jpg" src="./img&videos/Yalın - Aşk Diye.mp4" aria-label="Yalın, Aşk Diye"></video>
+        </section>
+
+        <section class="gift">
+            <div>
+                <h2>Sana küçük bir sürprizim daha var...</h2>
+                <p>Karta tıkla ve ne olduğunu gör!</p>
             </div>
-        </div>
-    </section>
+            <button class="card" type="button" aria-expanded="false" aria-label="Sürpriz kartı">
+                <span class="inside">
+                    <img src="./img&videos/kedyler.png" width="1024" height="1024" loading="lazy" alt="Çiçek sepetinin içinde yavru kediler">
+                    <span>Kedi mevsimi gelmişşş!</span>
+                </span>
+                <span class="cover" aria-hidden="true">
+                    <span class="front">?</span>
+                    <span class="back"><svg class="line" viewBox="-3 -3 521 124"><use href="#kalp-cizgi"/></svg></span>
+                </span>
+            </button>
+        </section>
 
-    <div class="trans-p-la">
-
-    </div>
-    <section id="five">
-        <div class="container-cotton">
-            <p>
-                Seni seviyorum sevgilim.
-                <br/><br/>
-                Beraber nice aylaraaa <3 <3 <3
-            </p>
-        </div>
-    </section>
+        <section class="ending">
+            <h2>Seni seviyorum sevgilim.</h2>
+            <p>Beraber nice aylaraaa &lt;3 &lt;3 &lt;3</p>
+            <svg class="line" viewBox="-3 -3 521 124" aria-hidden="true"><use href="#kalp-cizgi"/></svg>
+        </section>
+    </main>
 
     <script src="./main.js"></script>
 </body>
